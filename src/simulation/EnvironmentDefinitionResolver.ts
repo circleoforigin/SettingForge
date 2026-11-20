@@ -42,6 +42,33 @@ function applyDefinitionOverrides<
   });
 }
 
+function mergeRulesetDefinitions<
+  T extends { id: string }
+>(
+  defaults: T[],
+  rulesetDefinitions?: T[]
+): T[]
+{
+  if (!rulesetDefinitions)
+  {
+    return structuredClone(defaults);
+  }
+
+  return rulesetDefinitions.map(definition =>
+  {
+    const defaultDefinition = defaults.find(
+      item => item.id === definition.id
+    );
+
+    return defaultDefinition
+      ? {
+          ...defaultDefinition,
+          ...definition,
+        }
+      : definition;
+  });
+}
+
 export function resolveEffectiveEnvironmentDefinitions(
   ruleset: WorldRulesetReference | undefined,
   overrides?: EnvironmentDefinitionOverrides
@@ -54,6 +81,41 @@ export function resolveEffectiveEnvironmentDefinitions(
   const definitions: EnvironmentDefinitions = {
     ...defaults,
     ...structuredClone(rulesetDefinitions ?? {}),
+
+    seasons: mergeRulesetDefinitions(
+      defaults.seasons,
+      rulesetDefinitions?.seasons
+    ),
+
+    visibility: mergeRulesetDefinitions(
+      defaults.visibility,
+      rulesetDefinitions?.visibility
+    ),
+
+    cloudCover: mergeRulesetDefinitions(
+      defaults.cloudCover,
+      rulesetDefinitions?.cloudCover
+    ),
+
+    precipitation: mergeRulesetDefinitions(
+      defaults.precipitation,
+      rulesetDefinitions?.precipitation
+    ),
+
+    windStrength: mergeRulesetDefinitions(
+      defaults.windStrength,
+      rulesetDefinitions?.windStrength
+    ),
+
+    windDirections: mergeRulesetDefinitions(
+      defaults.windDirections,
+      rulesetDefinitions?.windDirections
+    ),
+
+    specialWeather: mergeRulesetDefinitions(
+      defaults.specialWeather,
+      rulesetDefinitions?.specialWeather
+    ),
 
     temperature: {
       ...defaults.temperature,

@@ -28,12 +28,10 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
         highTemperature: 60,
       },
     ],
-
     temperature: {
       unit: 'fahrenheit',
       rainSnowThreshold: 30,
     },
-
     visibility: [
       {
         id: 'clear',
@@ -46,7 +44,6 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
         generationWeight: 10,
       },
     ],
-
     cloudCover: [
       {
         id: 'clear-skies',

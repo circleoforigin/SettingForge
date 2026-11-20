@@ -81,30 +81,12 @@ function renderWeightedSection(
 
             <label>Weight</label>
 
-            <input
+             <input
               type="number"
               min="0"
               aria-label={`${entry.name} weight`}
               value={effectiveWeight}
-              disabled={!seasonId}
-              onChange={event =>
-              {
-                if (!seasonId)
-                {
-                  return;
-                }
-
-                onWeightChange(
-                  seasonId,
-                  category,
-                  entry.id,
-                  Math.max(
-                    0,
-                    Number(event.target.value) || 0
-                  ),
-                  inheritedWeight
-                );
-              }}
+              readOnly
             />
           </>
         );
@@ -605,25 +587,7 @@ onChange={event =>
           min="0"
           aria-label={`${entry.name} wind strength weight`}
           value={effectiveWeight}
-          disabled={!selectedSeasonId}
-          onChange={event =>
-          {
-            if (!selectedSeasonId)
-            {
-              return;
-            }
-
-            updateWorldWeight(
-              selectedSeasonId,
-              'windStrength',
-              entry.id,
-              Math.max(
-                0,
-                Number(event.target.value) || 0
-              ),
-              inheritedWeight
-            );
-          }}
+          readOnly
         />
       </>
     );
