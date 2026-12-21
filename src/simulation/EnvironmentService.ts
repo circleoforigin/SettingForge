@@ -19,6 +19,11 @@ export type WeatherAuthority =
   | 'manual'
   | 'regions';
 
+export type WeatherState = Omit<
+  EnvironmentState,
+  'seasonId'
+>;
+
 const DEFAULT_ENVIRONMENT_SETTINGS: EnvironmentSettings = {
   displayFormat: '{season} · {temperature}',
 };
@@ -238,7 +243,35 @@ setState(state: EnvironmentState): void
   this.state = structuredClone(state);
   this.notify();
 }
-  setActiveSeason(
+
+setRegionsWeather(weather: WeatherState): void
+{
+  if (
+    this.weatherAuthority !== 'regions' ||
+    !this.state
+  )
+  {
+    return;
+  }
+
+  const nextState: EnvironmentState = {
+    ...structuredClone(weather),
+    seasonId: this.state.seasonId,
+  };
+
+  if (
+    JSON.stringify(this.state) ===
+    JSON.stringify(nextState)
+  )
+  {
+    return;
+  }
+
+  this.state = nextState;
+  this.notify();
+}
+
+setActiveSeason(
   seasonId: string
 ): void
 {

@@ -1,0 +1,20 @@
+import type { WeatherState } from './EnvironmentService';
+
+export const REGIONS_WEATHER_CHANGED =
+  'Regions.WeatherChanged';
+
+export interface RegionsWeatherChangedPayload
+{
+  projectId: string;
+  pieceId: string;
+
+  sector: {
+    worldMapId: string;
+    x: number;
+    y: number;
+  };
+
+  time: number;
+
+  weather: WeatherState;
+}
