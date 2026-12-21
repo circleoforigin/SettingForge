@@ -15,6 +15,10 @@ type EnvironmentListener = (
   settings: EnvironmentSettings
 ) => void;
 
+export type WeatherAuthority =
+  | 'manual'
+  | 'regions';
+
 export class EnvironmentService
 {
   private settings: EnvironmentSettings = {
@@ -26,6 +30,28 @@ export class EnvironmentService
   private ruleset: WorldRulesetReference | undefined;
   private definitionOverrides: EnvironmentDefinitionOverrides = {};
   private listeners = new Set<EnvironmentListener>();
+  private weatherAuthority: WeatherAuthority = 'manual';
+
+  getWeatherAuthority(): WeatherAuthority
+{
+  return this.weatherAuthority;
+}
+
+setWeatherAuthority(authority: WeatherAuthority): void
+{
+  if (this.weatherAuthority === authority)
+  {
+    return;
+  }
+
+  this.weatherAuthority = authority;
+  this.notify();
+}
+
+canEditWeather(): boolean
+{
+  return this.weatherAuthority === 'manual';
+}
 
   getDefinitions(): EnvironmentDefinitions | undefined
   {
@@ -193,12 +219,16 @@ else
     this.notify();
   }
 
-  setState(state: EnvironmentState): void
+setState(state: EnvironmentState): void
+{
+  if (!this.canEditWeather())
   {
-    this.state = structuredClone(state);
-    this.notify();
+    return;
   }
 
+  this.state = structuredClone(state);
+  this.notify();
+}
   setActiveSeason(
   seasonId: string
 ): void

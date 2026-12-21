@@ -560,6 +560,20 @@ const [activeWorld, setActiveWorld] = useState<World | null>(null);
 const [worldRuntimeDirty, setWorldRuntimeDirty] = useState(false);
 activeWorldRef.current = activeWorld;
 
+const regionsOwnsWeather =
+  activeWorld?.modules.some(
+    module => module.moduleId === 'regions'
+  ) ?? false;
+
+useEffect(() =>
+{
+  environmentService.setWeatherAuthority(
+    regionsOwnsWeather
+      ? 'regions'
+      : 'manual'
+  );
+}, [regionsOwnsWeather]);
+
 useEffect(() =>
 {
   return environmentService.subscribe(() =>
