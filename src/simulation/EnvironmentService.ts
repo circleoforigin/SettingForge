@@ -244,15 +244,51 @@ setState(state: EnvironmentState): void
   this.notify();
 }
 
+private isValidWeather(weather: WeatherState): boolean
+{
+  const definitions = this.definitions;
+
+  if (!definitions || !weather)
+  {
+    return false;
+  }
+
+  return (
+    Number.isFinite(weather.temperature) &&
+
+    definitions.visibility.some(
+      item => item.id === weather.visibility?.typeId
+    ) &&
+
+    definitions.cloudCover.some(
+      item => item.id === weather.cloudCoverTypeId
+    ) &&
+
+    definitions.precipitation.some(
+      item => item.id === weather.precipitation?.typeId
+    ) &&
+
+    Number.isFinite(weather.wind?.speed) &&
+      weather.wind.speed >= 0 &&
+
+    Number.isInteger(weather.wind?.direction) &&
+      weather.wind.direction >= 0 &&
+      weather.wind.direction < 8 &&
+
+    typeof weather.specialWeatherTypeId === 'string'
+  );
+}
+
 setRegionsWeather(weather: WeatherState): void
 {
-  if (
-    this.weatherAuthority !== 'regions' ||
-    !this.state
-  )
-  {
-    return;
-  }
+if (
+  this.weatherAuthority !== 'regions' ||
+  !this.state ||
+  !this.isValidWeather(weather)
+)
+{
+  return;
+}
 
   const nextState: EnvironmentState = {
     ...structuredClone(weather),

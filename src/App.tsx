@@ -55,6 +55,10 @@ import {
   LoadQueueService,
   type LoadQueueItem,
 } from './loading/LoadQueueService';
+import {
+  REGIONS_WEATHER_CHANGED,
+  type RegionsWeatherChangedPayload,
+} from './simulation/EnvironmentEvents';
 
 type NewWorldProjectSource =
   | 'create'
@@ -573,6 +577,43 @@ useEffect(() =>
       : 'manual'
   );
 }, [regionsOwnsWeather]);
+
+useEffect(() =>
+{
+  return hostEventBroker.subscribe(
+    REGIONS_WEATHER_CHANGED,
+    message =>
+    {
+      if (message.sourceModuleId !== 'regions')
+      {
+        return;
+      }
+
+      const payload =
+        message.payload as RegionsWeatherChangedPayload;
+
+      const regionsProject =
+        activeWorldRef.current?.modules.find(
+          module => module.moduleId === 'regions'
+        );
+
+      if (
+        !payload ||
+        !regionsProject ||
+        regionsProject.projectId !== payload.projectId ||
+        !payload.weather ||
+        payload.time !== simulationClockService.getTime()
+      )
+      {
+        return;
+      }
+
+      environmentService.setRegionsWeather(
+        payload.weather
+      );
+    }
+  );
+}, []);
 
 useEffect(() =>
 {
