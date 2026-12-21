@@ -1,4 +1,4 @@
-import type { WeatherState } from './EnvironmentService';
+import type { PartialWeatherState } from './EnvironmentService';
 
 export const REGIONS_WEATHER_CHANGED =
   'Regions.WeatherChanged';
@@ -16,5 +16,7 @@ export interface RegionsWeatherChangedPayload
 
   time: number;
 
-  weather: WeatherState;
+  weather: Partial<Omit<PartialWeatherState, 'wind'>> & {
+    wind?: Partial<PartialWeatherState['wind']>;
+  };
 }

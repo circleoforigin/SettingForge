@@ -24,6 +24,11 @@ export type WeatherState = Omit<
   'seasonId'
 >;
 
+export type PartialWeatherState =
+  Partial<Omit<WeatherState, 'wind'>> & {
+    wind?: Partial<WeatherState['wind']>;
+  };
+
 const DEFAULT_ENVIRONMENT_SETTINGS: EnvironmentSettings = {
   displayFormat: '{season} · {temperature}',
 };
@@ -271,29 +276,41 @@ private isValidWeather(weather: WeatherState): boolean
     Number.isFinite(weather.wind?.speed) &&
       weather.wind.speed >= 0 &&
 
-    Number.isInteger(weather.wind?.direction) &&
-      weather.wind.direction >= 0 &&
-      weather.wind.direction < 8 &&
+    definitions.windDirections.some(
+      option => option.degrees === weather.wind?.direction
+    ) &&
 
     typeof weather.specialWeatherTypeId === 'string'
   );
 }
 
-setRegionsWeather(weather: WeatherState): void
+setRegionsWeather(weather: PartialWeatherState): void
 {
-if (
-  this.weatherAuthority !== 'regions' ||
-  !this.state ||
-  !this.isValidWeather(weather)
-)
-{
-  return;
-}
+  if (
+    this.weatherAuthority !== 'regions' ||
+    !this.state ||
+    !weather
+  )
+  {
+    return;
+  }
 
   const nextState: EnvironmentState = {
+    ...this.state,
     ...structuredClone(weather),
+
+    wind: {
+      ...this.state.wind,
+      ...weather.wind,
+    },
+
     seasonId: this.state.seasonId,
   };
+
+  if (!this.isValidWeather(nextState))
+  {
+    return;
+  }
 
   if (
     JSON.stringify(this.state) ===
