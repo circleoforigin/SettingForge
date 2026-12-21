@@ -301,7 +301,6 @@ simulation: {
   simClockSettings: structuredClone(simClock.settings),
   environmentSettings: environmentService.getSettings(),
   environmentState: environmentService.getState(),
-  environmentDefinitionOverrides: environmentService.getDefinitionOverrides(),
   celestialSettings: celestialService.getSettings(),
 },  
 
@@ -2449,8 +2448,7 @@ async function handleLoadWorld(worldId: string) {
     );
 
     environmentService.setRuleset(
-      world.ruleset,
-      simulation?.environmentDefinitionOverrides
+      world.ruleset
     );
 
     overlayManager.clear();

@@ -49,24 +49,33 @@ function mergeRulesetDefinitions<
   rulesetDefinitions?: T[]
 ): T[]
 {
+  const merged = structuredClone(defaults);
+
   if (!rulesetDefinitions)
   {
-    return structuredClone(defaults);
+    return merged;
   }
 
-  return rulesetDefinitions.map(definition =>
+  for (const definition of rulesetDefinitions)
   {
-    const defaultDefinition = defaults.find(
+    const index = merged.findIndex(
       item => item.id === definition.id
     );
 
-    return defaultDefinition
-      ? {
-          ...defaultDefinition,
-          ...definition,
-        }
-      : definition;
-  });
+    if (index >= 0)
+    {
+      merged[index] = {
+        ...merged[index],
+        ...definition,
+      };
+    }
+    else
+    {
+      merged.push(structuredClone(definition));
+    }
+  }
+
+  return merged;
 }
 
 export function resolveEffectiveEnvironmentDefinitions(

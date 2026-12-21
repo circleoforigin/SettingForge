@@ -351,16 +351,12 @@ renderEntry={entry => (
 
       <label>
         Rain/Snow Threshold
-        <input
-          type="number"
-          value={draft.temperature.rainSnowThreshold}
-          onChange={event =>
-            updateCategory('temperature', {
-              ...draft.temperature,
-              rainSnowThreshold: Number(event.target.value),
-            })
-          }
-        />
+<input
+  type="number"
+  value={draft.temperature.rainSnowThreshold}
+  aria-label="Rain/Snow Threshold"
+  readOnly
+/>
       </label>
     </div>
   </div>

@@ -168,7 +168,7 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
           ],
 
           cloudCover: [
-            { targetId: 'clear', delta: -10 },
+            { targetId: 'clear-skies', delta: -10 },
             { targetId: 'overcast', delta: 10 },
           ],
 
@@ -196,7 +196,7 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
           ],
 
           cloudCover: [
-            { targetId: 'clear', delta: -5 },
+            { targetId: 'clear-skies', delta: -5 },
             { targetId: 'overcast', delta: 5 },
           ],
 
@@ -222,7 +222,7 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
           visibility: [],
 
           cloudCover: [
-            { targetId: 'clear', delta: 10 },
+            { targetId: 'clear-skies', delta: 10 },
             { targetId: 'partly-cloudy', delta: -5 },
             { targetId: 'overcast', delta: -5 },
           ],

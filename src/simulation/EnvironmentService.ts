@@ -55,6 +55,7 @@ export class EnvironmentService
       );
 
     this.notify();
+    this.notifyDefinitionsChanged();
   }
 
   setRuleset(
@@ -115,6 +116,7 @@ else
 }
 
     this.notify();
+    this.notifyDefinitionsChanged();
   }
 
   getSettings(): EnvironmentSettings
@@ -182,6 +184,7 @@ else
 }
 
   this.notify();
+  this.notifyDefinitionsChanged();
 }
 
   setSettings(settings: EnvironmentSettings): void
@@ -218,6 +221,7 @@ else
   };
 
   this.notify();
+  this.notifyDefinitionsChanged();
 }
 
   subscribe(listener: EnvironmentListener): () => void
@@ -239,7 +243,10 @@ private notify(): void
       this.getSettings()
     );
   }
+}
 
+private notifyDefinitionsChanged(): void
+{
   hostEventBroker.broadcast(
     'Environment.DefinitionsChanged',
     {
