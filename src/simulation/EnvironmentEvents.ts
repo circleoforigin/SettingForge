@@ -16,7 +16,5 @@ export interface RegionsWeatherChangedPayload
 
   time: number;
 
-  weather: Partial<Omit<PartialWeatherState, 'wind'>> & {
-    wind?: Partial<PartialWeatherState['wind']>;
-  };
+  weather: PartialWeatherState;
 }
