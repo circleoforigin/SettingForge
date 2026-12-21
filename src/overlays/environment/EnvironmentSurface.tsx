@@ -47,7 +47,9 @@ const [draft, setDraft] =
     () => environmentService.getState()
   );
 
-  const [dirty, setDirty] = useState(false);
+const [dirty, setDirty] = useState(false);
+const [canEditWeather, setCanEditWeather] =
+  useState(() => environmentService.canEditWeather());
 
 useEffect(() =>
 {
@@ -57,6 +59,7 @@ useEffect(() =>
       setEnvironment(state);
       setSettings(nextSettings);
       setDefinitions(environmentService.getDefinitions());
+      setCanEditWeather(environmentService.canEditWeather());
       setDraft(state);
       setDirty(false);
     }
@@ -68,6 +71,11 @@ const updateDraft = (
     EnvironmentState
 ) =>
 {
+  if (!canEditWeather)
+  {
+    return;
+  }
+
   setDraft(current =>
     current ? updater(current) : current
   );
@@ -78,12 +86,11 @@ const updateDraft = (
   }
 };
 
-  const hasChanges =
-    dirty && !statesEqual(draft, environment);
+const hasChanges = dirty && !statesEqual(draft, environment);
 
 const commit = () =>
 {
-  if (!hasChanges || !draft)
+  if (!canEditWeather || !hasChanges || !draft)
   {
     return;
   }
@@ -92,20 +99,15 @@ const commit = () =>
   setDirty(false);
 };
 
-const visibilityOptions =
-  definitions?.visibility ?? [];
+const visibilityOptions = definitions?.visibility ?? [];
 
-const visibilityValue =
-  draft?.visibility.typeId ?? '';
+const visibilityValue = draft?.visibility.typeId ?? '';
 
-const cloudOptions =
-  definitions?.cloudCover ?? [];
+const cloudOptions = definitions?.cloudCover ?? [];
 
-const cloudValue =
-  draft?.cloudCoverTypeId ?? '';
+const cloudValue = draft?.cloudCoverTypeId ?? '';
 
-const windStrengths =
-  definitions?.windStrength ?? [];
+const windStrengths = definitions?.windStrength ?? [];
 
 const windValue =
   draft
@@ -116,8 +118,7 @@ const windValue =
       )
     : -1;
 
-const windDirections =
-  definitions?.windDirections ?? [];
+const windDirections = definitions?.windDirections ?? [];
 
 const directionValue =
   draft
@@ -175,6 +176,7 @@ const directionValue =
           <div className="environment-control-row">
             <label>
               <select
+                disabled={!canEditWeather}
                 value={draft.seasonId}
                 onChange={event =>
                   updateDraft(current => ({
@@ -198,6 +200,7 @@ const directionValue =
               <span>Temp:</span>
               <input
                 type="number"
+                disabled={!canEditWeather}
                 value={draft.temperature}
                 onChange={event =>
                   updateDraft(current => ({
@@ -213,6 +216,7 @@ const directionValue =
             <label>
               <span>Visibility:</span>
               <select
+              disabled={!canEditWeather}
   value={visibilityValue}
   onChange={event =>
   {
@@ -240,6 +244,7 @@ const directionValue =
             <label>
               <span>Cloud Cover:</span>
               <select
+              disabled={!canEditWeather}
   value={cloudValue}
   onChange={event =>
   {
@@ -266,6 +271,7 @@ const directionValue =
             <label>
               <span>Precipitation:</span>
               <select
+              disabled={!canEditWeather}
                 value={draft.precipitation.typeId}
                 onChange={event =>
                   updateDraft(current => ({
@@ -294,6 +300,7 @@ const directionValue =
             <label>
               <span>Wind:</span>
               <select
+              disabled={!canEditWeather}
   value={windValue}
   onChange={event =>
   {
@@ -327,6 +334,7 @@ const directionValue =
             </label>
 
 <select
+disabled={!canEditWeather}
   aria-label="Wind Direction"
   value={directionValue}
   onChange={event =>
@@ -370,6 +378,7 @@ const directionValue =
               .map(type => (
                 <label key={type.id}>
                   <input
+                  disabled={!canEditWeather}
                     type="checkbox"
                     checked={draft.specialWeatherTypeId === type.id}
                     onChange={event =>
@@ -388,14 +397,16 @@ const directionValue =
               ))}
                </div>
 
-          <button
-            type="button"
-            className="environment-commit"
-            disabled={!hasChanges}
-            onClick={commit}
-          >
-            Commit
-          </button>
+          {canEditWeather && (
+  <button
+    type="button"
+    className="environment-commit"
+    disabled={!hasChanges}
+    onClick={commit}
+  >
+    Commit
+  </button>
+)}
         </div>
       </div>
         </div>        

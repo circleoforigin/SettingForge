@@ -19,11 +19,14 @@ export type WeatherAuthority =
   | 'manual'
   | 'regions';
 
+const DEFAULT_ENVIRONMENT_SETTINGS: EnvironmentSettings = {
+  displayFormat: '{season} · {temperature}',
+};
+
 export class EnvironmentService
 {
-  private settings: EnvironmentSettings = {
-    displayFormat: '',
-  };
+  private settings: EnvironmentSettings =
+    structuredClone(DEFAULT_ENVIRONMENT_SETTINGS);
 
   private state: EnvironmentState | undefined;
   private definitions: EnvironmentDefinitions | undefined;
@@ -162,9 +165,15 @@ restoreWorldState(
   state?: EnvironmentState
 ): void
 {
-  this.settings = structuredClone(
-    settings ?? { displayFormat: '' }
-  );
+this.settings = structuredClone(
+  settings ?? DEFAULT_ENVIRONMENT_SETTINGS
+);
+
+if (!this.settings.displayFormat?.trim())
+{
+  this.settings.displayFormat =
+    DEFAULT_ENVIRONMENT_SETTINGS.displayFormat;
+}
 
 if (state)
 {

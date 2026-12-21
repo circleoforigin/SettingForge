@@ -1228,8 +1228,10 @@ if (!loadQueueRef.current) {
           return;
         }
 
-        environmentService.restoreWorldState();
-        celestialService.restoreWorldState();
+environmentService.restoreWorldState();
+environmentService.setRuleset(undefined);
+
+celestialService.restoreWorldState();
 
         const world: World = {
           id: operation.worldId,
