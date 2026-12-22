@@ -9,6 +9,7 @@ import type {
 } from './EnvironmentDefinitions';
 import { resolveEffectiveEnvironmentDefinitions } from './EnvironmentDefinitionResolver';
 import { hostEventBroker } from '../events/HostEventBroker';import { createInitialEnvironmentState } from './EnvironmentStateFactory';
+import type { EnvironmentLocation } from './EnvironmentEvents';
 
 type EnvironmentListener = (
   state: EnvironmentState | undefined,
@@ -37,7 +38,7 @@ export class EnvironmentService
 {
   private settings: EnvironmentSettings =
     structuredClone(DEFAULT_ENVIRONMENT_SETTINGS);
-
+  private location: EnvironmentLocation | undefined;
   private state: EnvironmentState | undefined;
   private definitions: EnvironmentDefinitions | undefined;
   private ruleset: WorldRulesetReference | undefined;
@@ -58,6 +59,32 @@ setWeatherAuthority(authority: WeatherAuthority): void
   }
 
   this.weatherAuthority = authority;
+  this.notify();
+}
+
+getLocation(): EnvironmentLocation | undefined
+{
+  return this.location
+    ? structuredClone(this.location)
+    : undefined;
+}
+
+setLocation(
+  location: EnvironmentLocation | undefined
+): void
+{
+  if (
+    JSON.stringify(this.location) ===
+    JSON.stringify(location)
+  )
+  {
+    return;
+  }
+
+  this.location = location
+    ? structuredClone(location)
+    : undefined;
+
   this.notify();
 }
 
@@ -175,6 +202,7 @@ restoreWorldState(
   state?: EnvironmentState
 ): void
 {
+  this.location = undefined;
 this.settings = structuredClone(
   settings ?? DEFAULT_ENVIRONMENT_SETTINGS
 );
@@ -324,9 +352,7 @@ setRegionsWeather(weather: PartialWeatherState): void
   this.notify();
 }
 
-setActiveSeason(
-  seasonId: string
-): void
+setActiveSeason(seasonId: string): void
 {
   if (!this.state)
   {

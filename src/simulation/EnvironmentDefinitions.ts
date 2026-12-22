@@ -53,28 +53,62 @@ export interface EnvironmentWindDirectionDefinition
   degrees: number;
 }
 
+export type EnvironmentWeatherOverlayMode =
+  | 'none'
+  | 'visibility'
+  | 'stormSystems'
+  | 'wind'
+  | 'temperature';
+
 export interface EnvironmentSpecialWeatherDefinition
   extends EnvironmentNamedDefinition
 {
   description?: string;
-  generationWeight: number;
+  overlayMode: EnvironmentWeatherOverlayMode;
+  appearance: {
+    symbol: string;
+    color: string;
+    opacity: number;
+    replaceExisting: boolean;
+    priority: number;
+  };
   requirements: EnvironmentConditionRequirement[];
   effects: EnvironmentConditionEffect[];
 }
 
-export interface EnvironmentConditionRequirement
-{
-  conditionId: string;
-  operator:
-    | 'equals'
-    | 'notEquals'
-    | 'greaterThan'
-    | 'lessThan'
-    | 'greaterThanOrEqual'
-    | 'lessThanOrEqual';
+export type EnvironmentConditionId =
+  | 'temperature'
+  | 'visibility'
+  | 'cloudCover'
+  | 'precipitation'
+  | 'precipitationType'
+  | 'windStrength'
+  | 'windSpeed'
+  | 'pressure'
+  | 'season'
+  | 'timeOfDay';
 
-  value: string | number | boolean;
-}
+export type EnvironmentConditionRequirement =
+  | {
+      type: 'condition';
+      conditionId: EnvironmentConditionId;
+      operator:
+        | 'equals'
+        | 'notEquals'
+        | 'greaterThan'
+        | 'lessThan'
+        | 'greaterThanOrEqual'
+        | 'lessThanOrEqual';
+      value: string | number | boolean;
+    }
+  | {
+      type: 'all' | 'any';
+      requirements: EnvironmentConditionRequirement[];
+    }
+  | {
+      type: 'not';
+      requirement: EnvironmentConditionRequirement;
+    };
 
 export interface EnvironmentConditionEffect
 {
@@ -96,7 +130,6 @@ export interface EnvironmentSeasonWeightVectors
   cloudCover: EnvironmentWeightVector[];
   precipitation: EnvironmentWeightVector[];
   windStrength: EnvironmentWeightVector[];
-  specialWeather: EnvironmentWeightVector[];
 }
 
 export interface EnvironmentWeatherGeneration

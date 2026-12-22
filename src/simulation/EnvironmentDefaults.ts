@@ -36,12 +36,12 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
       {
         id: 'clear',
         name: 'Clear',
-        generationWeight: 90,
+        generationWeight: 80,
       },
       {
         id: 'haze',
         name: 'Haze',
-        generationWeight: 10,
+        generationWeight: 20,
       },
     ],
     cloudCover: [
@@ -53,31 +53,31 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
       {
         id: 'partly-cloudy',
         name: 'Partly Cloudy',
-        generationWeight: 40,
+        generationWeight: 35,
       },
       {
         id: 'overcast',
         name: 'Overcast',
-        generationWeight: 15,
+        generationWeight: 20,
       },
     ],
     precipitation: [
-      {
-        id: 'dry',
-        name: 'Dry',
-        generationWeight: 90,
-      },
-      {
-        id: 'light',
-        name: 'Light',
-        generationWeight: 8,
-      },
-      {
-        id: 'heavy',
-        name: 'Heavy',
-        generationWeight: 2,
-      },
-    ],
+  {
+    id: 'dry',
+    name: 'Dry',
+    generationWeight: 82,
+  },
+  {
+    id: 'light',
+    name: 'Light {type}',
+    generationWeight: 12,
+  },
+  {
+    id: 'heavy',
+    name: 'Heavy {type}',
+    generationWeight: 6,
+  },
+],
     windStrength: [
       {
         id: 'light',
@@ -150,7 +150,48 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
         degrees: 315,
       },
     ],
-    specialWeather: [],
+    specialWeather: [
+  {
+    id: 'fog',
+    name: 'Fog',
+    description: 'Suspended moisture reduces visibility.',
+    overlayMode: 'visibility',
+    appearance: {
+      symbol: 'fill',
+      color: '#2d22fa',
+      opacity: 0.6,
+      replaceExisting: true,
+      priority: 10,
+    },
+    requirements: [
+      {
+        type: 'condition',
+        conditionId: 'visibility',
+        operator: 'equals',
+        value: 'haze',
+      },
+      {
+        type: 'condition',
+        conditionId: 'temperature',
+        operator: 'greaterThanOrEqual',
+        value: 33,
+      },
+      {
+        type: 'condition',
+        conditionId: 'temperature',
+        operator: 'lessThanOrEqual',
+        value: 60,
+      },
+      {
+        type: 'condition',
+        conditionId: 'windSpeed',
+        operator: 'lessThanOrEqual',
+        value: 10,
+      },
+    ],
+    effects: [],
+  },
+],
 
     generation: {
       enabled: true,
@@ -183,8 +224,6 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
             { targetId: 'moderate', delta: 3 },
             { targetId: 'strong', delta: 2 },
           ],
-
-          specialWeather: [],
         },
 
         {
@@ -212,8 +251,6 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
             { targetId: 'strong', delta: 3 },
             { targetId: 'severe', delta: 1 },
           ],
-
-          specialWeather: [],
         },
 
         {
@@ -238,8 +275,6 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
             { targetId: 'moderate', delta: -3 },
             { targetId: 'strong', delta: -2 },
           ],
-
-          specialWeather: [],
         },
       ],
     },

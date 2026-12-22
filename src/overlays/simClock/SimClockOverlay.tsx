@@ -191,15 +191,37 @@ const updateProgressPreset = (
 const commitPendingTime = () =>
 {
   if (
+    !activeEra ||
+    occurrenceService.isPresentationActive() ||
     occurrenceCoordinator.getGlobalPendingThrough() !==
-    undefined
+      undefined
   )
   {
     return;
   }
 
+  if (
+    pendingTime === simulationClockService.getTime()
+  )
+  {
+    return;
+  }
+
+  // Invalidate the existing global forecast.
+  occurrenceCoordinator.clearGlobalCoverage();
+
+  // Discard previously generated global Occurrences.
+  occurrenceService.clearGlobal();
+
+  // Commit the new simulation time.
   simulationClockService.setTime(
     pendingTime
+  );
+
+  // Generate a fresh global forecast.
+  occurrenceCoordinator.initializeGlobalCoverage(
+    simulationClockService.getTime(),
+    activeEra
   );
 };
 

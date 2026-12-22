@@ -7,8 +7,7 @@ export type EnvironmentWeightCategory =
   | 'visibility'
   | 'cloudCover'
   | 'precipitation'
-  | 'windStrength'
-  | 'specialWeather';
+  | 'windStrength';
 
 function getSeasonalDelta(
   vectors: EnvironmentSeasonWeightVectors[] | undefined,

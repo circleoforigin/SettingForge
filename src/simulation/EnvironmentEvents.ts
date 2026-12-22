@@ -1,9 +1,19 @@
-import type { PartialWeatherState } from './EnvironmentService';
+import type {
+  PartialWeatherState
+} from './EnvironmentService';
 
 export const REGIONS_WEATHER_CHANGED =
   'Regions.WeatherChanged';
 
+export interface EnvironmentLocation
+{
+  pieceName: string;
+  mapName: string;
+  areaName?: string;
+}
+
 export interface RegionsWeatherChangedPayload
+  extends EnvironmentLocation
 {
   projectId: string;
   pieceId: string;

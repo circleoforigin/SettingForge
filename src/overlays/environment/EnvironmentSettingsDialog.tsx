@@ -212,7 +212,6 @@ const updateWorldWeight = (
         cloudCover: [],
         precipitation: [],
         windStrength: [],
-        specialWeather: [],
       };
 
       seasons.push(season);
@@ -231,8 +230,7 @@ const updateWorldWeight = (
       item.visibility.length > 0 ||
       item.cloudCover.length > 0 ||
       item.precipitation.length > 0 ||
-      item.windStrength.length > 0 ||
-      item.specialWeather.length > 0
+      item.windStrength.length > 0 
     );
   });
 };
@@ -259,8 +257,7 @@ const revertWorldCategory = (
         season.visibility.length > 0 ||
         season.cloudCover.length > 0 ||
         season.precipitation.length > 0 ||
-        season.windStrength.length > 0 ||
-        season.specialWeather.length > 0
+        season.windStrength.length > 0
       )
   );
 };
@@ -521,7 +518,7 @@ onChange={event =>
   }
 )}
 
-            <EnvironmentSettingsSection
+<EnvironmentSettingsSection
   title="Wind Strength"
   entries={draft.windStrength}
   onChange={() => {}}
@@ -589,23 +586,6 @@ onChange={event =>
     );
   }}
 />
-
-{renderWeightedSection(
-  'Special',
-  'specialWeather',
-  draft.specialWeather,
-  selectedSeasonId,
-  draft.generation,
-  worldVectors,
-  updateWorldWeight,
-  () =>
-  {
-    if (selectedSeasonId)
-    {
-        revertWorldCategory(selectedSeasonId, 'specialWeather');
-    }
-  }
-)}
           </div>
         )}
 

@@ -611,6 +611,12 @@ useEffect(() =>
       environmentService.setRegionsWeather(
         payload.weather
       );
+
+      environmentService.setLocation({
+        pieceName: payload.pieceName,
+        mapName: payload.mapName,
+        areaName: payload.areaName,
+      });
     }
   );
 }, []);

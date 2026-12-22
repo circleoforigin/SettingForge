@@ -13,6 +13,7 @@ import type {
   EnvironmentState,
 } from '../../simulation/EnvironmentSettings';
 import type { EnvironmentDefinitions } from '../../simulation/EnvironmentDefinitions';
+import type { EnvironmentLocation } from '../../simulation/EnvironmentEvents';
 
 function statesEqual(
   a: EnvironmentState | undefined,
@@ -27,6 +28,10 @@ export function EnvironmentSurface({
 }: OverlaySurfaceProps)
 {
   const [expanded, setExpanded] = useState(false);
+  const [location, setLocation] =
+    useState<EnvironmentLocation | undefined>(
+      () => environmentService.getLocation()
+    );
   const [definitions, setDefinitions] =
     useState<EnvironmentDefinitions | undefined>(
       () => environmentService.getDefinitions()
@@ -57,6 +62,7 @@ useEffect(() =>
     (state, nextSettings) =>
     {
       setEnvironment(state);
+      setLocation(environmentService.getLocation());
       setSettings(nextSettings);
       setDefinitions(environmentService.getDefinitions());
       setCanEditWeather(environmentService.canEditWeather());
@@ -168,7 +174,13 @@ const directionValue =
         onClick={() => setExpanded(false)}
         title="Retract Environment"
       >
-        World Name
+        {location
+          ? `${location.pieceName} - ${location.mapName}${
+            location.areaName
+              ? `, ${location.areaName}`
+              : ''
+            }`
+          : 'World Name'}
       </button>
 
       <div className="environment-controls-grid">
