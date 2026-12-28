@@ -63,11 +63,15 @@ const precipitation =
   );
 
 const specialWeather =
-  state.specialWeatherTypeId === 'none'
+  state.specialWeatherTypeIds.length === 0
     ? 'None'
-    : definitions?.specialWeather.find(
-        item => item.id === state.specialWeatherTypeId
-      )?.name ?? state.specialWeatherTypeId;
+    : state.specialWeatherTypeIds
+        .map(id =>
+          definitions?.specialWeather.find(
+            item => item.id === id
+          )?.name ?? id
+        )
+        .join(', ');
 
 const visibility =
   definitions?.visibility.find(

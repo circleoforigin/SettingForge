@@ -6,26 +6,26 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
       {
         id: 'winter',
         name: 'Winter',
-        lowTemperature: 0,
-        highTemperature: 40,
+        lowTemperature: 10,
+        highTemperature: 50,
       },
       {
         id: 'spring',
         name: 'Spring',
-        lowTemperature: 40,
-        highTemperature: 60,
+        lowTemperature: 50,
+        highTemperature: 70,
       },
       {
         id: 'summer',
         name: 'Summer',
-        lowTemperature: 60,
-        highTemperature: 85,
+        lowTemperature: 70,
+        highTemperature: 95,
       },
       {
         id: 'autumn',
         name: 'Autumn',
-        lowTemperature: 40,
-        highTemperature: 60,
+        lowTemperature: 50,
+        highTemperature: 70,
       },
     ],
     temperature: {
@@ -191,6 +191,73 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
     ],
     effects: [],
   },
+  {
+  id: 'lightning',
+  name: 'Lightning',
+  description: 'Atmospheric electrical discharges.',
+  overlayMode: 'stormSystems',
+  appearance: {
+    symbol: 'builtin:lightning',
+    color: '#FFD700',
+    opacity: 1,
+    replaceExisting: false,
+    priority: 10,
+  },
+  requirements: [
+    {
+      type: 'condition',
+      conditionId: 'cloudCover',
+      operator: 'equals',
+      value: 'overcast',
+    },
+    {
+      type: 'condition',
+      conditionId: 'pressure',
+      operator: 'equals',
+      value: -1,
+    },
+    {
+      type: 'any',
+      requirements: [
+        {
+          type: 'all',
+          requirements: [
+            {
+              type: 'condition',
+              conditionId: 'precipitation',
+              operator: 'equals',
+              value: 'heavy',
+            },
+            {
+              type: 'condition',
+              conditionId: 'temperature',
+              operator: 'greaterThanOrEqual',
+              value: 50,
+            },
+          ],
+        },
+        {
+          type: 'all',
+          requirements: [
+            {
+              type: 'condition',
+              conditionId: 'precipitation',
+              operator: 'equals',
+              value: 'light',
+            },
+            {
+              type: 'condition',
+              conditionId: 'temperature',
+              operator: 'greaterThanOrEqual',
+              value: 80,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  effects: [],
+},
 ],
 
     generation: {
@@ -235,7 +302,8 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
           ],
 
           cloudCover: [
-            { targetId: 'clear-skies', delta: -5 },
+            { targetId: 'clear-skies', delta: -15 },
+            { targetId: 'partly-cloudy', delta: 10 },
             { targetId: 'overcast', delta: 5 },
           ],
 

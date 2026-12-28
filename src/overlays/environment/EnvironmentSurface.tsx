@@ -392,15 +392,21 @@ disabled={!canEditWeather}
                   <input
                   disabled={!canEditWeather}
                     type="checkbox"
-                    checked={draft.specialWeatherTypeId === type.id}
-                    onChange={event =>
+                    checked={draft.specialWeatherTypeIds.includes(type.id)}
+onChange={event =>
 {
+  const checked = event.target.checked;
+
   updateDraft(current => ({
     ...current,
-    specialWeatherTypeId:
-      event.target.checked
-        ? type.id
-        : 'none',
+    specialWeatherTypeIds: checked
+      ? [...new Set([
+          ...current.specialWeatherTypeIds,
+          type.id,
+        ])]
+      : current.specialWeatherTypeIds.filter(
+          id => id !== type.id
+        ),
   }));
 }}
                   />

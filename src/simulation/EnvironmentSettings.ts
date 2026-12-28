@@ -19,7 +19,7 @@ export interface EnvironmentState
     typeId: string;
   };
 
-  specialWeatherTypeId: string;
+  specialWeatherTypeIds: string[];
 
   wind: {
     speed: number;

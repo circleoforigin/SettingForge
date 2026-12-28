@@ -44,7 +44,7 @@ precipitation: {
   typeId: precipitation.id,
 },
 
-specialWeatherTypeId: 'none',
+specialWeatherTypeIds: [],
 
     wind: {
       speed: windStrength.minimumSpeed,

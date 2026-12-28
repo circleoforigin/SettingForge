@@ -215,12 +215,13 @@ if (!this.settings.displayFormat?.trim())
 
 if (state)
 {
-  const saved = state as EnvironmentState & {
-    storm?: {
-      typeId?: string;
-      severity?: number;
-    };
+const saved = state as EnvironmentState & {
+  specialWeatherTypeId?: string;
+  storm?: {
+    typeId?: string;
+    severity?: number;
   };
+};
 
   const restored = structuredClone(saved);
 
@@ -244,10 +245,13 @@ if (state)
     precipitation: {
       typeId: restored.precipitation.typeId,
     },
-    specialWeatherTypeId:
-      restored.specialWeatherTypeId ??
-      restored.storm?.typeId ??
-      'none',
+specialWeatherTypeIds:
+  restored.specialWeatherTypeIds ??
+  [
+    restored.specialWeatherTypeId ??
+    restored.storm?.typeId ??
+    'none',
+  ].filter(id => id !== 'none'),
     wind: restored.wind,
   };
 }
@@ -308,7 +312,10 @@ private isValidWeather(weather: WeatherState): boolean
       option => option.degrees === weather.wind?.direction
     ) &&
 
-    typeof weather.specialWeatherTypeId === 'string'
+    Array.isArray(weather.specialWeatherTypeIds) &&
+      weather.specialWeatherTypeIds.every(
+      id => typeof id === 'string'
+    )
   );
 }
 
