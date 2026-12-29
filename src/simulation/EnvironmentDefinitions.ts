@@ -39,6 +39,14 @@ export interface EnvironmentPrecipitationDefinition
   generationWeight: number;
 }
 
+export interface EnvironmentPrecipitationReplacementDefinition
+  extends EnvironmentNamedDefinition
+{
+  symbol: string;
+  priority: number;
+  requirements: EnvironmentConditionRequirement[];
+}
+
 export interface EnvironmentWindStrengthDefinition
   extends EnvironmentNamedDefinition
 {
@@ -155,6 +163,7 @@ export interface EnvironmentDefinitions
   visibility: EnvironmentVisibilityDefinition[];
   cloudCover: EnvironmentCloudCoverDefinition[];
   precipitation: EnvironmentPrecipitationDefinition[];
+  precipitationReplacements?: EnvironmentPrecipitationReplacementDefinition[];
   windStrength: EnvironmentWindStrengthDefinition[];
   windDirections: EnvironmentWindDirectionDefinition[];
   specialWeather: EnvironmentSpecialWeatherDefinition[];
@@ -170,6 +179,7 @@ export interface EnvironmentDefinitionOverrides
   visibility?: Partial<EnvironmentVisibilityDefinition>[];
   cloudCover?: Partial<EnvironmentCloudCoverDefinition>[];
   precipitation?: Partial<EnvironmentPrecipitationDefinition>[];
+  precipitationReplacements?: Partial<EnvironmentPrecipitationReplacementDefinition>[];
   windStrength?: Partial<EnvironmentWindStrengthDefinition>[];
   windDirections?: Partial<EnvironmentWindDirectionDefinition>[];
   specialWeather?: Partial<EnvironmentSpecialWeatherDefinition>[];
@@ -181,6 +191,7 @@ export interface EnvironmentDefinitionOverrides
   | 'visibility'
   | 'cloudCover'
   | 'precipitation'
+  | 'precipitationReplacements'
   | 'windStrength'
   | 'windDirections'
   | 'specialWeather'
