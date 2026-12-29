@@ -110,11 +110,17 @@ export type EnvironmentConditionRequirement =
       requirement: EnvironmentConditionRequirement;
     };
 
-export interface EnvironmentConditionEffect
-{
-  conditionId: string;
-  value: string | number | boolean;
-}
+export type EnvironmentConditionEffect =
+  | {
+      conditionId: EnvironmentConditionId;
+      operation: 'add';
+      value: number;
+    }
+  | {
+      conditionId: EnvironmentConditionId;
+      operation: 'set';
+      value: string | number | boolean;
+    };
 
 export interface EnvironmentWeightVector
 {

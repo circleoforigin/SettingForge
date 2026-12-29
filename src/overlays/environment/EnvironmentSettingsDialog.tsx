@@ -347,7 +347,7 @@ renderEntry={entry => (
       </label>
 
       <label>
-        Rain/Snow Threshold
+        Freezing Threshold
 <input
   type="number"
   value={draft.temperature.rainSnowThreshold}
