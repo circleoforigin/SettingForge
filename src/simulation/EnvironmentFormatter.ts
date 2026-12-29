@@ -20,16 +20,27 @@ export type EnvironmentFormatField =
 export function formatPrecipitationName(
   name: string,
   temperature: number,
-  definitions?: EnvironmentDefinitions
+  definitions?: EnvironmentDefinitions,
+  precipitationTypeId?: string
 ): string
 {
   const threshold =
     definitions?.temperature.rainSnowThreshold ?? 32;
 
+  const typeId =
+    precipitationTypeId ??
+    (temperature <= threshold
+      ? 'snow'
+      : 'rain');
+
   const type =
-    temperature <= threshold
+    typeId === 'snow'
       ? 'Snow'
-      : 'Rain';
+      : typeId === 'rain'
+        ? 'Rain'
+        : definitions?.precipitationReplacements?.find(
+            item => item.id === typeId
+          )?.name ?? typeId;
 
   return name.replaceAll('{type}', type);
 }
@@ -59,7 +70,8 @@ const precipitation =
   formatPrecipitationName(
     precipitationName,
     state.temperature,
-    definitions
+    definitions,
+    state.precipitation.precipitationTypeId
   );
 
 const specialWeather =

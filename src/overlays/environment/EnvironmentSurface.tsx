@@ -300,12 +300,43 @@ const directionValue =
     {formatPrecipitationName(
       type.name,
       draft.temperature,
-      definitions
+      definitions,
+      draft.precipitation.precipitationTypeId
     )}
   </option>
 ))}
               </select>
             </label>
+
+            {canEditWeather &&
+              (definitions?.precipitationReplacements?.length ?? 0) > 0 && (
+                <label>
+                  <select
+                    aria-label="Precipitation Type"
+                    value={
+                      draft.precipitation.precipitationTypeId ?? ''
+                    }
+                    onChange={event =>
+                      updateDraft(current => ({
+                        ...current,
+                        precipitation: {
+                          ...current.precipitation,
+                          precipitationTypeId:
+                            event.target.value || undefined,
+                        },
+                      }))
+                    }
+                  >
+                    <option value="">Automatic</option>
+
+                    {definitions?.precipitationReplacements?.map(type => (
+                      <option key={type.id} value={type.id}>
+                        {type.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
           </div>
 
           <div className="environment-wind-row">

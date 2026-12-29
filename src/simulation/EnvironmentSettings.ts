@@ -15,9 +15,10 @@ export interface EnvironmentState
 
   cloudCoverTypeId: string;
 
-  precipitation: {
-    typeId: string;
-  };
+precipitation: {
+  typeId: string;
+  precipitationTypeId?: string;
+};
 
   specialWeatherTypeIds: string[];
 

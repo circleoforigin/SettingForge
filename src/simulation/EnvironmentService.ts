@@ -59,6 +59,18 @@ setWeatherAuthority(authority: WeatherAuthority): void
   }
 
   this.weatherAuthority = authority;
+
+  if (authority === 'manual' && this.state)
+  {
+    this.state = {
+      ...this.state,
+
+      precipitation: {
+        typeId: this.state.precipitation.typeId,
+      },
+    };
+  }
+
   this.notify();
 }
 
@@ -244,6 +256,8 @@ const saved = state as EnvironmentState & {
         '',
     precipitation: {
       typeId: restored.precipitation.typeId,
+      precipitationTypeId:
+        restored.precipitation.precipitationTypeId,
     },
 specialWeatherTypeIds:
   restored.specialWeatherTypeIds ??
