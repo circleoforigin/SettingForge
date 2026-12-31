@@ -111,6 +111,11 @@ export function resolveEffectiveEnvironmentDefinitions(
       rulesetDefinitions?.precipitation
     ),
 
+    precipitationReplacements: mergeRulesetDefinitions(
+      defaults.precipitationReplacements ?? [],
+      rulesetDefinitions?.precipitationReplacements
+    ),
+
     windStrength: mergeRulesetDefinitions(
       defaults.windStrength,
       rulesetDefinitions?.windStrength
@@ -169,6 +174,13 @@ export function resolveEffectiveEnvironmentDefinitions(
       applyDefinitionOverrides(
         definitions.precipitation,
         overrides?.precipitation
+      ),
+
+    precipitationReplacements:
+      overrides?.replacements?.precipitationReplacements ??
+      applyDefinitionOverrides(
+        definitions.precipitationReplacements ?? [],
+        overrides?.precipitationReplacements
       ),
 
     windStrength:

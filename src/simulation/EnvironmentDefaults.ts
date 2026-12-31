@@ -152,6 +152,113 @@ export const DEFAULT_ENVIRONMENT_DEFINITIONS:
     ],
     specialWeather: [
   {
+    id: 'extremeCold',
+    name: 'Extreme Cold',
+    description: 'Dangerously low temperatures.',
+    overlayMode: 'temperature',
+    appearance: {
+      symbol: 'builtin:skull',
+      color: '#FFFFFF',
+      opacity: 1,
+      replaceExisting: false,
+      priority: 10,
+    },
+    requirements: [
+      {
+        type: 'condition',
+        conditionId: 'temperature',
+        operator: 'lessThanOrEqual',
+        value: 0,
+      },
+    ],
+    effects: [],
+  },
+  {
+    id: 'extremeHeat',
+    name: 'Extreme Heat',
+    description: 'Dangerously high temperatures.',
+    overlayMode: 'temperature',
+    appearance: {
+      symbol: 'builtin:skull',
+      color: '#FFFFFF',
+      opacity: 1,
+      replaceExisting: false,
+      priority: 10,
+    },
+    requirements: [
+      {
+        type: 'condition',
+        conditionId: 'temperature',
+        operator: 'greaterThanOrEqual',
+        value: 100,
+      },
+    ],
+    effects: [],
+  },
+    {
+    id: 'blizzard',
+    name: 'Blizzard',
+    description: 'Heavy snowfall accompanied by powerful winds and dangerously low temperatures.',
+    overlayMode: 'stormSystems',
+    appearance: {
+      symbol: 'builtin:blizzard',
+      color: '#FFFFFF',
+      opacity: 1,
+      replaceExisting: false,
+      priority: 10,
+    },
+    requirements: [
+      {
+        type: 'condition',
+        conditionId: 'pressure',
+        operator: 'equals',
+        value: -1,
+      },
+      {
+        type: 'condition',
+        conditionId: 'precipitation',
+        operator: 'equals',
+        value: 'heavy',
+      },
+      {
+        type: 'condition',
+        conditionId: 'precipitationType',
+        operator: 'equals',
+        value: 'snow',
+      },
+      {
+        type: 'any',
+        requirements: [
+          {
+            type: 'condition',
+            conditionId: 'windStrength',
+            operator: 'equals',
+            value: 'strong',
+          },
+          {
+            type: 'condition',
+            conditionId: 'windStrength',
+            operator: 'equals',
+            value: 'severe',
+          },
+        ],
+      },
+      {
+        type: 'condition',
+        conditionId: 'temperature',
+        operator: 'lessThanOrEqual',
+        value: 20,
+      },
+    ],
+    effects: [
+      {
+        conditionId: 'temperature',
+        operation: 'add',
+        value: -10,
+      },
+    ],
+  },
+  {
     id: 'fog',
     name: 'Fog',
     description: 'Suspended moisture reduces visibility.',

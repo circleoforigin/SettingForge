@@ -1,4 +1,8 @@
 import type { RulesetDefinition } from '../../RulesetDefinition';
+import { GAMEPLAY_EFFECTS_DEFINITION_ID } from '../../GameplayEffectDefinition';
+import { SRD_521_GAMEPLAY_EFFECTS } from './Srd521GameplayEffects';
+import { GAMEPLAY_EFFECT_BINDINGS_DEFINITION_ID } from '../../GameplayEffectBinding';
+import { SRD_521_GAMEPLAY_EFFECT_BINDINGS } from './Srd521GameplayEffectBindings';
 
 interface TravelRulesetData
 {
@@ -78,8 +82,6 @@ interface TerrainDefinition extends AreaProperties
 }
 
 export const SRD_521_RULESET_ID = 'srd-5.2.1';
-
-
 
 const TERRAIN_DEFINITIONS:
   Record<string, TerrainDefinition> = {
@@ -477,7 +479,16 @@ export const srd521Ruleset:
     version: SRD_521_RULESET_VERSION,
     description: 'SettingForge rules implementation based on SRD 5.2.1.',
     requirements: [],
-    definitions: [],    
+    definitions: [
+      {
+        id: GAMEPLAY_EFFECTS_DEFINITION_ID,
+        data: SRD_521_GAMEPLAY_EFFECTS,
+      },
+      {
+        id: GAMEPLAY_EFFECT_BINDINGS_DEFINITION_ID,
+        data: SRD_521_GAMEPLAY_EFFECT_BINDINGS,
+      },
+    ], 
     functions: [
 {
   id: 'TravelTime',

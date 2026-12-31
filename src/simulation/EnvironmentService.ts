@@ -319,6 +319,19 @@ private isValidWeather(weather: WeatherState): boolean
       item => item.id === weather.precipitation?.typeId
     ) &&
 
+    (
+      weather.precipitation.precipitationTypeId === undefined ||
+
+      weather.precipitation.precipitationTypeId === 'rain' ||
+
+      weather.precipitation.precipitationTypeId === 'snow' ||
+
+      definitions.precipitationReplacements?.some(
+        item =>
+          item.id === weather.precipitation.precipitationTypeId
+      ) === true
+    ) &&
+
     Number.isFinite(weather.wind?.speed) &&
       weather.wind.speed >= 0 &&
 
