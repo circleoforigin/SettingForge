@@ -637,12 +637,9 @@ return true;
         'regions',
         'Regions.ContinueProgressTime',
         {
-          pieceId:
-            occurrence.pieceId,
-          startTime:
-            occurrence.simulationTime,
-          targetTime:
-            stationaryProspect.targetTime,
+          pieceId: occurrence.pieceId,
+          startTime: occurrence.simulationTime,
+          targetTime: stationaryProspect.targetTime,
         }
       );
 
@@ -689,6 +686,7 @@ return true;
         mode: payload.mode,
         remainingDistance: payload.remainingDistance,
         distanceFromLegStart: payload.distanceFromLegStart,
+        sector: payload.sector,
       }
     );
   }
@@ -741,12 +739,9 @@ return true;
         'regions',
         'Regions.ContinueProgressTime',
         {
-          pieceId:
-            occurrence.pieceId,
-          startTime:
-            occurrence.simulationTime,
-          targetTime:
-            stationaryProspect.targetTime,
+          pieceId: occurrence.pieceId,
+          startTime: occurrence.simulationTime,
+          targetTime: stationaryProspect.targetTime,
         }
       );
 
@@ -785,6 +780,7 @@ return true;
         mode: payload.mode,
         remainingDistance: payload.remainingDistance,
         distanceFromLegStart: payload.distanceFromLegStart,
+        sector: payload.sector,
       }
     );
 

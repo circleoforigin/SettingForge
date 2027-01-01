@@ -9,6 +9,12 @@ export interface TravelContinuationPayload
   routeLegId: string;
   remainingDistance?: number;
   distanceFromLegStart?: number;
+
+  sector?: {
+    worldMapId: string;
+    x: number;
+    y: number;
+  };
 }
 
 export interface OccurrenceProcessingResult
